@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,215,0,0.3);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 20px;
+    border: 1px solid gold;
+}
+
+.gold {
+    color: gold;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px gold;
+}
+
+.score {
+    color: #4ecdc4;
+    font-size: 24px;
+}
+
+.level {
+    background: #ff6b6b;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.timer {
+    background: #4ecdc4;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    color: #1a2a3a;
+    font-size: 24px;
+}
+
+canvas {
+    border: 3px solid gold;
+    border-radius: 20px;
+    background: #1a3a3a;
+    display: block;
+    margin: 10px 0;
+    box-shadow: 0 0 30px rgba(255,215,0,0.2);
+}
+
+.shop-panel {
+    background: rgba(0,0,0,0.5);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+    color: white;
+    border: 1px solid #4ecdc4;
+}
+
+.shop-title {
+    color: #4ecdc4;
+    font-size: 22px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.upgrades {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.upgrade-card {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 15px;
+    flex: 1;
+    min-width: 140px;
+    border: 1px solid gold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upgrade-card:hover {
+    background: rgba(255,215,0,0.2);
+    transform: scale(1.05);
+}
+
+.upgrade-card.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.upgrade-name {
+    color: gold;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.upgrade-price {
+    color: #4ecdc4;
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.upgrade-desc {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.restart-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    font-weight: bold;
+}
+
+.restart-btn:hover {
+    background: #ff5252;
+    transform: scale(1.02);
+}
+
+.message {
+    text-align: center;
+    color: gold;
+    margin: 10px 0;
+    font-size: 18px;
+    min-height: 30px;
+}
+
+.game-over-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-over-content {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    color: white;
+    max-width: 500px;
+    border: 3px solid gold;
+    animation: popIn 0.5s;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.game-over-title {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px gold;
+}
+
+.game-over-stats {
+    font-size: 24px;
+    margin: 20px 0;
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.congrats-message {
+    font-size: 28px;
+    color: gold;
+    margin: 20px 0;
+    animation: glow 1s infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 10px gold; }
+    50% { text-shadow: 0 0 30px gold; }
+}
+
+.play-again-btn {
+    background: gold;
+    color: #1a2a3a;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.play-again-btn:hover {
+    transform: scale(1.1);
+    background: #ffd700;
+}

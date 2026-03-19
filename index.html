@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ جامع الكنوز - 30 ثانية</title>
+            <link rel="stylesheet" href="icons/fontawesome-free-7.0.1-web/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="gold">💰 <span id="gold">100</span></div>
+            <div class="score">🏆 <span id="score">0</span></div>
+            <div class="level">📊 المستوى <span id="level">1</span></div>
+            <div class="timer" id="timerDisplay">⏱️ 30</div>
+        </div>
+        
+        <canvas id="gameCanvas" width="700" height="400"></canvas>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="shop-panel">
+            <div class="shop-title">🛒 المتجر - أنفقي ذهبك بحكمة!</div>
+            <div class="upgrades">
+                <div class="upgrade-card" onclick="buyUpgrade('speed')" id="speed-card">
+                    <div class="upgrade-name">⚡ سرعة</div>
+                    <div class="upgrade-price" id="speed-price">💰 50</div>
+                    <div class="upgrade-desc">تزيد سرعة الحركة</div>
+                </div>
+                <div class="upgrade-card" onclick="buyUpgrade('magnet')" id="magnet-card">
+                    <div class="upgrade-name">🧲 مغناطيس</div>
+                    <div class="upgrade-price" id="magnet-price">💰 80</div>
+                    <div class="upgrade-desc">يجذب الكنوز عن قرب</div>
+                </div>
+                <div class="upgrade-card" onclick="buyUpgrade('value')" id="value-card">
+                    <div class="upgrade-name">💎 قيمة</div>
+                    <div class="upgrade-price" id="value-price">💰 100</div>
+                    <div class="upgrade-desc">الكنوز تساوي ضعفين</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="restart-btn" onclick="restartGame()">🔄 بداية جديدة</button>
+    </div>
+
+    <!-- Modal نهاية اللعبة -->
+    <div class="game-over-modal" id="gameOverModal">
+        <div class="game-over-content">
+            <div class="game-over-title" id="gameOverTitle">⏰ انتهى الوقت!</div>
+            <div class="game-over-stats">
+                <div>💰 الذهب الذي جمعته: <span id="finalGold">0</span></div>
+                <div>🏆 النقاط: <span id="finalScore">0</span></div>
+                <div>📊 المستوى: <span id="finalLevel">1</span></div>
+            </div>
+            <div class="congrats-message" id="congratsMessage"></div>
+            <button class="play-again-btn" onclick="hideModalAndRestart()">🎮 العب مرة أخرى</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
